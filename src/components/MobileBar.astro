@@ -1,0 +1,15 @@
+---
+import { PHONE_HREF, ROUTE_HREF } from "../data/site";
+import PhoneIcon from "./PhoneIcon.astro";
+---
+<div class="mbar" data-mbar data-rec="R-U001,GA-R003,MA-R006">
+  <a class="btn btn--fill" href={PHONE_HREF}><PhoneIcon /> Зателефонувати</a>
+  <a class="btn btn--line" href={ROUTE_HREF} target="_blank" rel="noopener">Маршрут</a>
+</div>
+
+<style>
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-1); padding: var(--s-1) var(--space) calc(var(--s-1) + env(safe-area-inset-bottom)); background: var(--color-bg); border-top: var(--line) solid var(--color-rule); transition: transform var(--dur-fast) var(--ease-out); }
+  .mbar .btn { min-height: var(--btn-h); }
+  :global(.mbar-ready) .mbar:not(.is-on) { transform: translateY(calc(100% + 2px)); pointer-events: none; }
+  @media (min-width: 600px) { .mbar { display: none; } }
+</style>

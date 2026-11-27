@@ -1,0 +1,21 @@
+---
+// Plan viewer: a native <dialog>. Without JS the plan links simply open the image file.
+---
+<dialog class="lb" data-lb aria-label="Планування">
+  <div class="lb__in">
+    <button class="lb__close btn btn--line" type="button" data-lb-close>Закрити</button>
+    <img class="lb__img" src="img/plan-1-600.webp" alt="" data-lb-img width="600" height="962" loading="lazy" decoding="async" />
+    <p class="lb__cap" data-lb-cap></p>
+  </div>
+</dialog>
+
+<style>
+  .lb { width: min(100% - 2rem, 40rem); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); }
+  .lb::backdrop { background: var(--color-backdrop); }
+  .lb__in { display: grid; gap: var(--s-2); padding: var(--s-3); }
+  .lb__close { justify-self: end; }
+  .lb__img { width: 100%; height: auto; max-height: calc(100dvh - 12rem); object-fit: contain; background: var(--color-on-field); border-radius: var(--radius); }
+  .lb__cap { font-size: var(--fs-0); color: var(--color-muted); }
+  .lb[open] { animation: lb-in var(--dur-fast) var(--ease-out); }
+  @keyframes lb-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>

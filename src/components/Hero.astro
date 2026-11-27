@@ -1,0 +1,72 @@
+---
+import AreaScale from "./AreaScale.astro";
+import { PHONE_HREF, PHONE_TEXT } from "../data/site";
+const set = (n: string, ws: number[], ext: string) => ws.map((w) => `img/${n}-${w}.${ext} ${w}w`).join(", ");
+const sizes = "(min-width: 1440px) 1280px, calc(100vw - 2 * clamp(1.5rem, -0.4rem + 7.4vw, 5rem))";
+---
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="container hero__in">
+    <h1 id="hero-title" class="hero__title" data-rec="SE-R005">Квартири й будинки в&nbsp;Бучі від&nbsp;25 до&nbsp;166&nbsp;м²</h1>
+    <div class="hero__row">
+      <div class="hero__text">
+        <p class="hero__lead">Камерне малоповерхове містечко від забудовника: квартири з&nbsp;терасами та&nbsp;будинки з&nbsp;приватним двором на&nbsp;закритій території.</p>
+        <ul class="hero__trust" role="list" aria-label="Забудовник у цифрах">
+          <li><strong>200</strong> будинків введено в&nbsp;експлуатацію</li>
+          <li><strong>3</strong> містечка побудовано</li>
+          <li><strong>12</strong> років на&nbsp;ринку</li>
+        </ul>
+      </div>
+      <div class="hero__cta" data-rec="R-U003,R-U002">
+        <a class="btn btn--fill hero__btn" href={PHONE_HREF}>Зателефонувати</a>
+        <a class="tlink hero__tel" href={PHONE_HREF}>{PHONE_TEXT}</a>
+      </div>
+    </div>
+    <AreaScale />
+  </div>
+</section>
+<div class="strip-wrap"><div class="container strip">
+    <picture class="hero__pic" data-rec="R-S002,R-U010,MA-R007">
+      <source media="(min-width: 900px)" type="image/avif" srcset={set("hero-d", [800, 1280, 1920], "avif")} sizes={sizes} />
+      <source media="(min-width: 900px)" type="image/webp" srcset={set("hero-d", [800, 1280, 1920], "webp")} sizes={sizes} />
+      <source type="image/avif" srcset={set("hero-m", [480, 800, 1200], "avif")} sizes={sizes} width="1933" height="2200" />
+      <source type="image/webp" srcset={set("hero-m", [480, 800, 1200], "webp")} sizes={sizes} width="1933" height="2200" />
+      <img src="img/hero-d-1280.webp" width="1933" height="900" alt="Дуплекс 126 м² у Family Park Residence: тераса над навісом для авто, денна візуалізація" fetchpriority="high" decoding="async" />
+    </picture>
+</div></div>
+
+<style>
+  .hero { padding-top: clamp(1.5rem, 0.5rem + 2vw, 2.5rem); padding-bottom: var(--s-3); }
+  .hero__in { display: grid; gap: var(--s-4); }
+  .hero__title { font-size: var(--fs-h1); line-height: var(--lh-tight); max-width: 14ch; }
+  .hero__row { display: grid; gap: var(--s-3); }
+  .hero__text { display: grid; gap: var(--s-2); }
+  .hero__trust { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); font-size: var(--fs-0); line-height: 1.35; color: var(--color-muted); }
+  .hero__trust li { display: grid; align-content: start; gap: 2px; }
+  @media (min-width: 600px) {
+    .hero__trust { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+    .hero__trust li { display: inline-flex; align-items: baseline; gap: 4px; }
+    .hero__trust li + li::before { content: "·"; margin-right: var(--s-2); color: var(--color-border); }
+  }
+  .hero__trust strong { color: var(--color-text); font-size: var(--fs-1); font-variant-numeric: tabular-nums; }
+  .hero__lead { font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem); line-height: 1.5; color: var(--color-muted); max-width: 34rem; }
+  .hero__cta { display: grid; gap: var(--s-1); }
+  .hero__btn { width: 100%; }
+  .hero__tel { white-space: nowrap; justify-self: center; font-variant-numeric: tabular-nums; font-size: var(--fs-2); }
+  .hero__pic { display: block; }
+  .strip-wrap { background: linear-gradient(var(--color-bg) 50%, var(--color-field) 50%); }
+  .hero__pic img { width: 100%; height: auto; aspect-ratio: 1933 / 2200; object-fit: cover; border-radius: var(--radius); background: var(--color-surface); }
+  .hero__in { gap: var(--s-3); }
+
+  @media (min-width: 600px) {
+    .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+    .hero__btn { width: auto; padding-inline: var(--s-4); }
+    .hero__pic img { aspect-ratio: 1933 / 1400; }
+  }
+  @media (min-width: 900px) {
+    .hero__in { gap: var(--s-3); }
+    .hero__title { max-width: 18ch; }
+    .hero__row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--s-4); }
+    .hero__cta { justify-content: flex-end; }
+    .hero__pic img { aspect-ratio: 1933 / 900; }
+  }
+</style>

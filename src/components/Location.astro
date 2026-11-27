@@ -1,0 +1,60 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { INFRA, ROUTE_HREF, ADDRESS, FUTURE } from "../data/site";
+---
+<section id="roztashuvannia" class="loc section" aria-labelledby="loc-title" data-rec="R-U009">
+  <div class="container loc__grid">
+    <header class="section__head loc__head" data-reveal>
+      <h2 id="loc-title">Розташування: 1&nbsp;км до&nbsp;Бучанського парку</h2>
+      <p>Жити біля природи без відмови від міського комфорту.</p>
+    </header>
+
+    <div class="loc__fig" data-reveal>
+      <p class="loc__num num" aria-hidden="true">1&nbsp;км</p>
+      <p class="loc__cap">до Бучанського парку площею 40&nbsp;га</p>
+    </div>
+
+    <ul class="loc__near" role="list" data-reveal>
+      <li><strong>ТРЦ «AVENIR PLAZA»</strong><span>поруч із&nbsp;містечком</span></li>
+      <li><strong>Прямий виїзд на&nbsp;Київ</strong></li>
+    </ul>
+
+    <div class="loc__infra" data-reveal>
+      <h3>Що поруч</h3>
+      <ul role="list">
+        {INFRA.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+
+    <div class="loc__act">
+      <a class="btn btn--fill" href={ROUTE_HREF} target="_blank" rel="noopener">Прокласти маршрут</a>
+      <p class="muted">Відділ продажу: {ADDRESS}</p>
+      <FutureLink note={FUTURE}>Інфраструктура детальніше</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .loc__grid { display: grid; gap: var(--s-4); }
+  .loc__head { margin-bottom: 0; }
+  .loc__num { font-size: var(--fs-num); line-height: .9; }
+  .loc__cap { margin-top: var(--s-1); font-size: var(--fs-2); }
+  .loc__near { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  .loc__near li { display: grid; gap: 2px; padding-top: var(--s-2); border-top: var(--line) solid var(--color-rule); }
+  .loc__near strong { font-size: var(--fs-2); font-weight: 600; }
+  .loc__near span { color: var(--color-muted); }
+  .loc__infra h3 { margin-bottom: var(--s-2); }
+  .loc__infra ul { list-style: none; margin: 0; padding: 0; columns: 1; }
+  .loc__infra li { break-inside: avoid; padding: var(--s-1) 0; border-bottom: var(--line) solid var(--color-rule); }
+  .loc__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+
+  @media (min-width: 900px) {
+    .loc__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-6); row-gap: var(--s-5); }
+    .loc__head { grid-column: 1 / -1; }
+    .loc__fig { grid-column: 1; }
+    .loc__near { grid-column: 2; align-self: end; }
+    .loc__infra { grid-column: 1 / -1; }
+    .loc__infra ul { columns: 2; column-gap: var(--s-5); }
+    .loc__act { grid-column: 1 / -1; }
+  }
+</style>

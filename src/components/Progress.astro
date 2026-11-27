@@ -1,0 +1,82 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import { PROGRESS, FUTURE } from "../data/site";
+const monthShort = (m: string) => m.toLowerCase();
+---
+<section id="khid-budivnytstva" class="prog section" aria-labelledby="prog-title">
+  <div class="container">
+    <header class="prog__head" data-reveal>
+      <div class="section__head">
+        <h2 id="prog-title">Хід будівництва</h2>
+        <p>Фото з&nbsp;будмайданчика за&nbsp;місяцями. На&nbsp;кожному кадрі підписано, який це будинок.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Місяць звіту" data-tabs hidden>
+        {PROGRESS.map((m, i) => (
+          <button class="tab num" role="tab" type="button" id={`tab-${m.id}`} aria-controls={`panel-${m.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{m.month}</button>
+        ))}
+      </div>
+    </header>
+
+    <div class="panels" data-panels>
+      {PROGRESS.map((m, i) => (
+        <div class="panel" id={`panel-${m.id}`} role="tabpanel" aria-labelledby={`tab-${m.id}`} data-panel>
+          <h3 class="panel__title num">{m.month}</h3>
+          <div class={`shots shots--${m.id}`}>
+            {m.photos.map((ph, j) => (
+              <figure class={`shot${j === 0 ? " shot--lead" : ""}`}>
+                <Pic name={ph.img} widths={ph.widths} w={ph.w} h={ph.h} alt={`${ph.caption}, хід будівництва, ${monthShort(m.month)}`}
+                  sizes={j === 0 ? "(min-width: 900px) 50vw, 100vw" : "(min-width: 900px) 25vw, 50vw"} />
+                <figcaption><span>{ph.caption}</span><span class="shot__date">{m.month}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="prog__more"><FutureLink note={FUTURE}>Усі звіти будівництва</FutureLink></p>
+  </div>
+</section>
+
+<style>
+  .prog { background: var(--color-surface); }
+  .prog__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-4); }
+  .prog__head .section__head { margin-bottom: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+  :global(.js) .tabs[hidden] { display: flex; }
+  .tab { min-height: var(--tap); padding: var(--s-1) var(--s-3); border: var(--line) solid var(--color-border); border-radius: var(--radius); background: transparent; color: var(--color-text); font-size: var(--fs-2); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+  .tab:hover { border-color: var(--color-text); background: var(--color-bg); }
+  .tab[aria-selected="true"] { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+
+  .panels { display: grid; gap: var(--s-5); }
+  .panel__title { font-size: var(--fs-4); margin-bottom: var(--s-2); }
+  :global(.js) .panels { gap: 0; }
+  :global(.js) .panel { grid-area: 1 / 1; transition: opacity var(--dur-mid) var(--ease-out), visibility var(--dur-mid); }
+  :global(.js) .panel[aria-hidden="true"] { opacity: 0; visibility: hidden; }
+  :global(.js) .panel__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+  .shot { margin: 0; display: grid; gap: var(--s-1); align-content: start; }
+  .shot--lead, .shot:nth-child(4) { grid-column: 1 / -1; }
+  .shot :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  .shots--veresen .shot :global(img) { aspect-ratio: 3 / 4; }
+  .shots--veresen .shot--lead :global(img) { aspect-ratio: 4 / 5; }
+  .shots .shot:nth-child(4) :global(img) { aspect-ratio: 16 / 9; }
+  .shot figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-1); font-size: var(--fs-0); }
+  .shot__date { color: var(--color-muted); }
+  .prog__more { margin-top: var(--s-4); }
+
+  @media (min-width: 900px) {
+    .prog__head { grid-template-columns: 1fr auto; align-items: end; }
+    .shots { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; }
+    .shot--lead { grid-column: 1; grid-row: 1 / span 2; }
+    .shot--lead :global(img) { aspect-ratio: auto; height: 100%; }
+    .shot--lead :global(picture) { height: 100%; }
+    .shots--veresen .shot--lead :global(img) { aspect-ratio: 4 / 5; height: auto; }
+    .shots--lypen .shot:nth-child(4) { grid-column: 2 / span 2; }
+    .shots--lypen .shot:nth-child(4) :global(img) { aspect-ratio: 16 / 7; }
+    .shots--veresen .shot:nth-child(4) { grid-column: 2 / span 2; }
+    .shots--veresen .shot:nth-child(4) :global(img) { aspect-ratio: 16 / 9; }
+  }
+</style>

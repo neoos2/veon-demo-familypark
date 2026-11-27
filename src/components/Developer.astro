@@ -1,0 +1,70 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { FUTURE, PHONE_HREF, PHONE_TEXT } from "../data/site";
+const numbers = [
+  { n: "200", t: "будинків введено в експлуатацію" },
+  { n: "3", t: "містечка побудовано" },
+  { n: "12", t: "років на ринку заміських комплексів" },
+];
+const formats = [
+  { name: "Family Park Apartments", t: "квартири" },
+  { name: "Family Park Residence", t: "котеджне містечко hi-tech" },
+  { name: "Park Residence", t: "скандинавське містечко" },
+];
+---
+<section id="pro-zabudovnyka" class="dev section" aria-labelledby="dev-title" data-rec="R-U006">
+  <div class="container dev__grid">
+    <header class="section__head dev__head" data-reveal>
+      <h2 id="dev-title">Забудовник з&nbsp;2014 року</h2>
+      <p>«Парк Резиденс Фемілі» — забудовник у&nbsp;місті Буча, відділ продажу працює на&nbsp;вул.&nbsp;Коновальця, 49. Family Park Company — системний девелопер житлової нерухомості у&nbsp;передмісті Києва.</p>
+    </header>
+
+    <dl class="dev__nums" data-reveal>
+      {numbers.map((x) => (
+        <div><dt class="num">{x.n}</dt><dd>{x.t}</dd></div>
+      ))}
+    </dl>
+
+    <div class="dev__side" data-reveal>
+      <figure class="dev__badge">
+        <img src="img/badge-vybir-krainy.webp" width="107" height="66" alt="Вибір країни 2020" loading="lazy" decoding="async" />
+        <figcaption>Відзнака «Вибір країни 2020»</figcaption>
+      </figure>
+      <h3>Три формати компанії</h3>
+      <ul class="dev__formats" role="list">
+        {formats.map((f) => <li><strong>{f.name}</strong><span>{f.t}</span></li>)}
+      </ul>
+    </div>
+
+    <div class="dev__act">
+      <FutureLink note={FUTURE}>Документи</FutureLink>
+      <FutureLink note={FUTURE}>Про забудовника детальніше</FutureLink>
+      <p class="muted">Питання про документи можна поставити у&nbsp;відділі продажу: <a class="tlink" href={PHONE_HREF}>{PHONE_TEXT}</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dev { border-top: var(--line) solid var(--color-rule); }
+  .dev__grid { display: grid; gap: var(--s-5); }
+  .dev__head { margin-bottom: 0; }
+  .dev__nums { --n: var(--fs-5); margin: 0; display: grid; gap: var(--s-3); }
+  .dev__nums div { display: grid; grid-template-columns: calc(var(--n) * 2) 1fr; align-items: baseline; gap: var(--s-3); padding-bottom: var(--s-3); border-bottom: var(--line) solid var(--color-rule); }
+  .dev__nums dt { font-size: var(--n); line-height: 1; }
+  .dev__nums dd { margin: 0; font-size: var(--fs-2); }
+  .dev__side { display: grid; gap: var(--s-3); align-content: start; }
+  .dev__badge { margin: 0; display: flex; align-items: center; gap: var(--s-2); }
+  .dev__badge img { width: 107px; height: auto; }
+  .dev__badge figcaption { font-size: var(--fs-0); color: var(--color-muted); }
+  .dev__formats { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+  .dev__formats li { display: grid; padding: var(--s-1) 0; border-bottom: var(--line) solid var(--color-rule); }
+  .dev__formats span { color: var(--color-muted); }
+  .dev__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); }
+
+  @media (min-width: 900px) {
+    .dev__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-6); }
+    .dev__head { grid-column: 1 / -1; max-width: 46rem; }
+    .dev__nums { --n: clamp(3rem, 1rem + 3.4vw, 4.5rem); }
+    .dev__act { grid-column: 1 / -1; }
+  }
+</style>

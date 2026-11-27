@@ -1,0 +1,63 @@
+html { overflow-x: clip; scrollbar-color: var(--color-border) var(--color-bg); }
+/* Family Park shared client styles: values only from tokens.css. */
+body { overflow-x: clip; }
+body { font-size: var(--fs-1); line-height: var(--lh-text); -webkit-font-smoothing: antialiased; }
+.display, h1, h2, .num {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: var(--track-display);
+  font-variant-numeric: normal; font-feature-settings: "lnum" 0, "tnum" 0;
+}
+h1, h2, h3 { margin: 0; }
+h2 { font-size: var(--fs-5); line-height: var(--lh-head); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+strong, b { font-weight: 600; }
+h3 { font-size: var(--fs-2); line-height: 1.3; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--color-muted); }
+.price { font-weight: 600; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
+.field :focus-visible { outline-color: var(--color-accent-on-field); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+.skip-link { border-radius: var(--radius); text-decoration: none; font-weight: 600; }
+
+.section { padding-block: var(--section-y); }
+.section__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); max-width: 52rem; }
+.section__head p { font-size: var(--fs-2); color: var(--color-muted); max-width: 40rem; }
+.field { background: var(--color-field); color: var(--color-on-field); }
+.field .section__head p, .field .muted { color: var(--color-on-field-muted); }
+
+/* buttons: one filled per screen, the rest outlined or text */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1);
+  min-height: var(--tap); padding: 0 var(--s-3); border-radius: var(--radius);
+  font: 600 var(--fs-1)/1.2 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer;
+  border: var(--line) solid transparent;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn svg { flex: none; width: 20px; height: 20px; }
+.btn--fill { min-height: var(--btn-h); background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--fill:hover { background: var(--color-accent-hover); }
+.btn--line { border-color: var(--color-border); color: var(--color-text); background: transparent; }
+.btn--line:hover { border-color: var(--color-text); background: var(--color-surface); }
+.field .btn--line { border-color: var(--color-on-field-muted); color: var(--color-on-field); }
+.field .btn--line:hover { border-color: var(--color-on-field); background: var(--color-field-hover); }
+.field .btn--fill { background: var(--color-accent-on-field); color: var(--color-field); }
+.field .btn--fill:hover { background: var(--color-on-field); }
+.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.btn[aria-disabled="true"]:active { transform: none; }
+
+.tlink { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out); }
+.tlink:hover { color: var(--color-accent); }
+.field .tlink:hover { color: var(--color-accent-on-field); }
+
+/* FutureLink restyle: quiet dashed text, note on hover/focus */
+.future-link { min-height: var(--tap); gap: var(--s-1); color: var(--color-muted); font-weight: 600; text-decoration: underline dashed; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.future-link::after { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1px solid currentColor; }
+.field .future-link { color: var(--color-on-field-muted); }
+.future-link__note[aria-hidden="true"] { font-weight: 400; background: var(--color-text); color: var(--color-bg); }
+
+/* reveal on scroll: small lift, once */
+.js [data-reveal]:not(.is-visible) { transform: translateY(8px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal]:not(.is-visible) { transform: none; }
+}

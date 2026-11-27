@@ -1,0 +1,65 @@
+---
+import { PHONE_HREF, PHONE_TEXT, EMAIL, ADDRESS, HOURS, ROUTE_HREF } from "../data/site";
+const note = "Онлайн-заявка з’явиться в повній версії сайту";
+---
+<section id="kontakty" class="con section" aria-labelledby="con-title" data-rec="R-U002">
+  <div class="container con__grid">
+    <div class="con__main" data-reveal>
+      <h2 id="con-title">Відділ продажу в&nbsp;Бучі</h2>
+      <address class="con__list">
+        <div><span class="con__k">Адреса</span><span class="con__v">{ADDRESS}</span></div>
+        <div><span class="con__k">Телефон</span><a class="con__v con__tel tlink" href={PHONE_HREF}>{PHONE_TEXT}</a></div>
+        <div><span class="con__k">E-mail</span><a class="con__v con__mail tlink" href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+        <div><span class="con__k">Графік</span><span class="con__v">{HOURS.map((h) => <span class="con__h">{h.days}: {h.time}</span>)}</span></div>
+      </address>
+      <div class="con__act" data-rec="R-U003">
+        <a class="btn btn--fill" href={PHONE_HREF}>Зателефонувати</a>
+        <a class="btn btn--line" href={ROUTE_HREF} target="_blank" rel="noopener">Маршрут</a>
+      </div>
+    </div>
+
+    <div class="cb" data-reveal>
+      <h3>Передзвоніть мені</h3>
+      <label class="cb__label" for="cb-phone">Телефон</label>
+      <input class="cb__input" id="cb-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="068 123 45 67" aria-describedby="cb-note" />
+      <span class="future-link cb__send" aria-disabled="true" tabindex="0" role="button">
+        <span class="btn btn--line cb__btn">Передзвоніть мені</span>
+        <span class="future-link__note" aria-hidden="true">{note}</span>
+      </span>
+      <p class="cb__note" id="cb-note">{note}. Зараз найшвидше зателефонувати: <a class="tlink" href={PHONE_HREF}>{PHONE_TEXT}</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .con { padding-top: var(--s-5); }
+  .con__grid { display: grid; gap: var(--s-5); }
+  .con__main h2 { margin-bottom: var(--s-4); text-wrap: balance; }
+  .con__list { font-style: normal; display: grid; margin-bottom: var(--s-4); border-top: var(--line) solid var(--color-rule); }
+  .con__list > div { display: grid; gap: 2px; padding: var(--s-2) 0; border-bottom: var(--line) solid var(--color-rule); }
+  .con__k { font-size: var(--fs-0); color: var(--color-muted); }
+  .con__v { font-size: var(--fs-2); }
+  .con__mail { white-space: nowrap; font-size: clamp(0.875rem, 0.5rem + 1.9vw, 1.25rem); }
+  .con__tel { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .con__list .tlink { min-height: 0; justify-self: start; }
+  .con__h { display: block; }
+  .con__act { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+  .cb { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) var(--s-3); background: var(--color-surface); border-radius: var(--radius); }
+  .cb__label { font-weight: 600; margin-top: var(--s-1); }
+  .cb__input { width: 100%; min-height: var(--btn-h); padding: 0 var(--s-2); font: inherit; font-size: var(--fs-1); color: var(--color-text); background: var(--color-bg); border: var(--line) solid var(--color-border); border-radius: var(--radius); transition: border-color var(--dur-fast) var(--ease-out); }
+  .cb__input::placeholder { color: var(--color-muted); }
+  .cb__input:hover { border-color: var(--color-text); }
+  .cb__input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-color: var(--color-text); }
+  .cb__send { display: flex; justify-self: stretch; text-decoration: none; color: inherit; }
+  .cb__send::after { display: none; }
+  .cb__btn { width: 100%; opacity: .55; cursor: not-allowed; }
+  .cb__btn:active { transform: none; }
+  .cb__note { font-size: var(--fs-0); color: var(--color-muted); }
+  .cb__note .tlink { min-height: 0; color: var(--color-text); }
+
+  @media (min-width: 900px) {
+    .con__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-6); align-items: start; }
+    .cb { padding: var(--s-4); margin-top: var(--s-6); }
+  }
+</style>

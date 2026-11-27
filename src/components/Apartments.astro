@@ -1,0 +1,87 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import { APARTMENTS, PHONE_HREF, FUTURE } from "../data/site";
+---
+<section id="kvartyry" class="apt field section" aria-labelledby="apt-title" data-rec="R-U004">
+  <div class="container apt__grid">
+    <div class="apt__media" data-reveal>
+      <Pic name="apartments" widths={[700, 1100, 1600]} w={1867} h={1400}
+        alt="Квартирні будинки Family Park Apartments з двором, вечірня візуалізація"
+        sizes="(min-width: 900px) 40vw, 100vw" rec="R-S002" />
+      <p class="apt__cap">Family Park Apartments, візуалізація</p>
+    </div>
+
+    <div class="apt__body">
+      <header class="section__head" data-reveal>
+        <h2 id="apt-title">Квартири з&nbsp;терасами від 37&nbsp;030&nbsp;$</h2>
+        <p>Енергонезалежний житловий комплекс: невисока забудова, безпечна закрита територія, зручні планування з&nbsp;терасами та&nbsp;камінами.</p>
+      </header>
+
+      <ul class="apt__rows" role="list">
+        {APARTMENTS.map((a, i) => (
+          <li class="arow" data-reveal style={`--reveal-delay:${i * 40}ms`}>
+            <a class="arow__plan" href={`img/${a.plan}-600.webp`} data-lightbox data-caption={a.planAlt} aria-label={`${a.planAlt}: відкрити збільшене`}>
+              <Pic name={a.plan} widths={[300, 600]} w={a.planW} h={a.planH} alt="" sizes="96px" />
+            </a>
+            <div class="arow__what">
+              <h3 class="arow__rooms">{a.rooms}</h3>
+              <p class="arow__area">{a.from}–{a.to} м²</p>
+            </div>
+            <p class="arow__price">
+              <span class="price arow__usd">від {a.usd} $</span>
+              <span class="price arow__uah">від {a.uah} грн</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <dl class="facts" data-reveal>
+        <div><dt>Автономність</dt><dd>резервне живлення в&nbsp;кожній квартирі</dd></div>
+        <div><dt>Безпека</dt><dd>укриття, закрита територія</dd></div>
+        <div><dt>Опалення</dt><dd>газове</dd></div>
+        <div><dt>Планування</dt><dd>з&nbsp;терасами та&nbsp;камінами</dd></div>
+      </dl>
+
+      <div class="apt__act" data-rec="R-U003">
+        <a class="btn btn--fill" href={PHONE_HREF}>Зателефонувати</a>
+        <FutureLink note={FUTURE}>Усі планування</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .apt__grid { display: grid; gap: var(--s-5); }
+  .apt__media :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  .apt__cap { margin-top: var(--s-1); font-size: var(--fs-0); color: var(--color-on-field-muted); }
+  .apt__rows { list-style: none; margin: 0 0 var(--s-4); padding: 0; border-top: var(--line) solid var(--color-rule-field); }
+  .arow { display: grid; grid-template-columns: 72px 1fr; grid-template-areas: "plan what" "plan price"; gap: var(--s-1) var(--s-3); align-items: center; padding: var(--s-3) 0; border-bottom: var(--line) solid var(--color-rule-field); }
+  .arow__plan { grid-area: plan; display: block; border-radius: var(--radius); overflow: hidden; background: var(--color-on-field); transition: transform var(--dur-fast) var(--ease-out); }
+  .arow__plan :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; padding: 4px; }
+  .arow__plan:hover { transform: translateY(-2px); }
+  .arow__what { grid-area: what; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); }
+  .arow__rooms { font-size: var(--fs-2); }
+  .arow__area { color: var(--color-on-field-muted); font-variant-numeric: tabular-nums; }
+  .arow__price { grid-area: price; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); }
+  .arow__usd { font-size: var(--fs-3); color: var(--color-on-field); }
+  .arow__uah { color: var(--color-on-field-muted); }
+
+  .facts { display: grid; gap: var(--s-2); margin: 0 0 var(--s-4); }
+  .facts div { display: grid; gap: 2px; }
+  .facts dt { font-size: var(--fs-0); color: var(--color-on-field-muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .apt__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+
+  @media (min-width: 600px) {
+    .arow { grid-template-columns: 96px 1fr auto; grid-template-areas: "plan what price"; }
+    .arow__price { flex-direction: column; align-items: flex-end; gap: 2px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    .apt__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); align-items: start; }
+    .apt__media { position: sticky; top: calc(var(--header-h) + var(--s-4)); }
+    .apt__media :global(img) { aspect-ratio: 4 / 5; }
+    .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

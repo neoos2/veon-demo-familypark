@@ -1,0 +1,17 @@
+---
+// Client image: AVIF + WebP srcset with relative paths (the demo is served from a sub-path).
+interface Props {
+  name: string; widths: number[]; w: number; h: number; alt: string; sizes: string;
+  eager?: boolean; class?: string; rec?: string; idx?: number;
+}
+const { name, widths, w, h, alt, sizes, eager = false, class: cls, rec, idx } = Astro.props;
+const set = (ext: string) => widths.map((x) => `img/${name}-${x}.${ext} ${x}w`).join(", ");
+const fallback = `img/${name}-${widths[Math.min(1, widths.length - 1)]}.webp`;
+---
+<picture class={cls} data-rec={rec} data-i={idx}>
+  <source type="image/avif" srcset={set("avif")} sizes={sizes} />
+  <source type="image/webp" srcset={set("webp")} sizes={sizes} />
+  <img src={fallback} alt={alt} width={w} height={h} sizes={sizes}
+    loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"}
+    fetchpriority={eager ? "high" : undefined} />
+</picture>

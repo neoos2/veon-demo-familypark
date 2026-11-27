@@ -1,0 +1,103 @@
+---
+import { NAV, PHONE_HREF, PHONE_TEXT, ROUTE_HREF } from "../data/site";
+import PhoneIcon from "./PhoneIcon.astro";
+---
+<header class="hdr" data-rec="R-U005">
+  <div class="hdr__in container">
+    <a class="hdr__logo" href="#top" aria-label="Family Park — на початок сторінки">
+      <img src="img/logo-graphite.webp" alt="Family Park residence & apartments" width="480" height="112" />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Розділи головної">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="hdr__act" data-rec="R-U001,R-U002,GA-R003,MA-R006">
+      <a class="hdr__tel" href={PHONE_HREF}>{PHONE_TEXT}</a>
+      <a class="btn btn--line hdr__call" href={PHONE_HREF}>Зателефонувати</a>
+      <a class="hdr__icon" href={PHONE_HREF} aria-label="Зателефонувати у відділ продажу">
+        <PhoneIcon />
+      </a>
+      <details class="menu" data-menu>
+        <summary class="menu__btn" aria-label="Меню">
+          <span class="menu__bars" aria-hidden="true"><span></span><span></span></span>
+          <span class="menu__label" aria-hidden="true">Меню</span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__list">
+              {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="menu__foot">
+            <a class="btn btn--fill" href={PHONE_HREF}>Зателефонувати</a>
+            <a class="btn btn--line" href={ROUTE_HREF} target="_blank" rel="noopener">Маршрут</a>
+            <a class="menu__tel" href={PHONE_HREF}>{PHONE_TEXT}</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: var(--line) solid var(--color-rule); }
+  .hdr__in { display: flex; align-items: center; gap: var(--s-3); height: var(--header-h); }
+  .hdr__logo { display: inline-flex; align-items: center; min-height: var(--tap); flex: none; }
+  .hdr__logo img { width: 148px; height: auto; }
+  .hdr__nav { display: none; }
+  .hdr__nav ul { display: flex; gap: clamp(0.75rem, 1.2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+  .hdr__nav a, .hdr__tel { display: inline-flex; white-space: nowrap; align-items: center; min-height: var(--tap); text-decoration: none; font-size: var(--fs-1); color: var(--color-text); background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat; transition: background-size var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .hdr__nav a:hover, .hdr__tel:hover { color: var(--color-accent); background-size: 100% 1px; }
+  .hdr__act { margin-left: auto; display: flex; align-items: center; gap: var(--s-2); }
+  .hdr__tel, .hdr__call { display: none; }
+  .hdr__tel { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hdr__icon { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--radius); background: var(--color-accent); color: var(--color-accent-ink); transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .hdr__icon:hover { background: var(--color-accent-hover); }
+  .hdr__icon:active { transform: translateY(1px); }
+
+  .menu { position: static; }
+  .menu__btn { list-style: none; display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap); min-width: var(--tap); padding: 0 var(--s-2); border: var(--line) solid var(--color-border); border-radius: var(--radius); cursor: pointer; font-weight: 600; user-select: none; transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .menu__btn::-webkit-details-marker { display: none; }
+  .menu__btn:hover { border-color: var(--color-text); background: var(--color-surface); }
+  .menu__bars { display: grid; gap: 4px; width: 18px; }
+  .menu__bars span { display: block; height: 2px; background: currentColor; transition: transform var(--dur-fast) var(--ease-out); }
+  .menu[open] .menu__bars span:first-child { transform: translateY(3px) rotate(45deg); }
+  .menu[open] .menu__bars span:last-child { transform: translateY(-3px) rotate(-45deg); }
+  .menu__panel { position: fixed; inset: var(--header-h) 0 0 0; z-index: 49; overflow-y: auto; background: var(--color-bg); padding: var(--s-4) var(--space) var(--s-5); display: flex; flex-direction: column; gap: var(--s-5); }
+  .menu__list { margin: 0; padding: 0; list-style: none; border-top: var(--line) solid var(--color-rule); }
+  .menu__list a { display: flex; white-space: nowrap; align-items: center; min-height: 64px; border-bottom: var(--line) solid var(--color-rule); font-family: var(--font-display); font-weight: 800; font-size: var(--fs-4); letter-spacing: var(--track-display); font-variant-numeric: normal; font-feature-settings: "lnum" 0, "tnum" 0; text-decoration: none; }
+  .menu__list a:hover { color: var(--color-accent); }
+  .menu__foot { display: grid; gap: var(--s-2); }
+  .menu__tel { justify-self: start; display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; font-size: var(--fs-2); }
+
+  @media (max-width: 419px) {
+    .menu__label { display: none; }
+    .menu__btn { width: var(--tap); padding: 0; justify-content: center; }
+    .hdr__in { gap: var(--s-2); }
+    .hdr__act { gap: var(--s-1); }
+    .hdr__logo img { width: 136px; }
+  }
+  @media (min-width: 600px) {
+    .hdr__tel { display: inline-flex; }
+    .hdr__icon { display: none; }
+    .menu__foot { grid-template-columns: repeat(2, max-content); align-items: center; }
+  }
+  @media (min-width: 900px) {
+    .hdr__call { display: inline-flex; }
+    .hdr__logo img { width: 164px; }
+  }
+  @media (min-width: 1200px) {
+    .hdr__nav { display: block; margin-left: var(--s-3); }
+    .menu { display: none; }
+  }
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    .hdr__tel { display: none; }
+  }
+  /* one button on the first screen: the outline call button joins once the hero has scrolled away (wide screens) */
+  @media (min-width: 1400px) {
+    :global(.hero-watch:not(.past-hero)) .hdr__call { display: none; }
+  }
+</style>

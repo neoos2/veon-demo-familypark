@@ -1,0 +1,72 @@
+/* Hallmark · shape: area-scale single page · genre: modern-minimal · theme: custom · job: visit · idea: "Від 25 до 166 м² — одна адреса в Бучі на кожен розмір сім'ї: уся головна побудована як шкала площ" · vibe: "daylight plaster, clinker brick, larch, measured calm"
+ * paper: #EEF0EC · accent: #8A4F22 · display: Fixel Display · body: Golos Text · hero: H1 with the area range over a 25 to 166 m² scale with two priced entries, then a daylight render strip · nav: sticky paper bar, 6 anchors, phone text and outline call button · footer: clinker field, 4 columns · imagery: client photos · signature: the 25 to 166 m² area scale where apartments and houses overlap at 97 to 107 m²
+ * axes: light/grotesk-heavy/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, one daylight render per screen with fixed crops and no overlays */
+/* Hallmark · waive 78 · h2 39px under 88px H1 at 1440 · concept type scale 16/20/25/31/39/88 is fixed in design/concept.md Дизайн-система для FULL; big area figures carry the section weight */
+/* Hallmark · waive 59 · 64px between hero text and the render strip at 1440 · the strip is the lower half of the first screen in design/concept.md, split out only to keep the 1920 fold inside one screen */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+/* Client design tokens: only from design/concept.md (veon-concept: colors, fonts).
+   Breakpoints (used literally in media queries): 600px, 900px, 1200px. */
+:root {
+  /* colour roles */
+  --color-bg: #EEF0EC;
+  --color-surface: #E1E5DF;
+  --color-text: #1E2220;
+  --color-muted: #525955;
+  --color-field: #3A2A24;
+  --color-on-field: #F2EEE8;
+  --color-on-field-muted: #C9BDB4;
+  --color-accent: #8A4F22;
+  --color-accent-hover: #74421C;
+  --color-on-accent: #FFFBF7;
+  --color-accent-ink: #FFFBF7;
+  --color-accent-on-field: #DDA46C;
+  --color-border: #6E756F;
+  --color-rule: rgb(110 117 111 / .35);
+  --color-rule-field: rgb(242 238 232 / .22);
+  --color-field-hover: rgb(242 238 232 / .08);
+  --color-backdrop: rgb(30 34 32 / .72);
+
+  /* type */
+  --font-display: "Fixel Display", "Fixel Display Fallback", Arial, sans-serif;
+  --font-body: "Golos Text", "Golos Text Fallback", Arial, sans-serif;
+  --fs-0: 0.875rem;  /* 14 captions */
+  --fs-1: 1rem;      /* 16 */
+  --fs-2: 1.25rem;   /* 20 */
+  --fs-3: 1.5625rem; /* 25 */
+  --fs-4: clamp(1.75rem, 1.3rem + 1.6vw, 1.9375rem);  /* 31 */
+  --fs-5: clamp(2rem, 1.4rem + 2.2vw, 2.4375rem);     /* 39 h2 */
+  --fs-h1: clamp(2.5rem, 1.1rem + 5.2vw, 5.5rem);     /* 44 → 88 */
+  --fs-num: clamp(3.5rem, 1.6rem + 7vw, 8rem);        /* single big figure */
+  --lh-tight: 1.04;
+  --lh-head: 1.1;
+  --lh-text: 1.6;
+  --track-display: -0.02em;
+
+  /* spacing, rhythm 4/8 */
+  --s-1: 0.5rem;   /* 8 */
+  --s-2: 1rem;     /* 16 */
+  --s-3: 1.5rem;   /* 24 */
+  --s-4: 2.5rem;   /* 40 */
+  --s-5: 4rem;     /* 64 */
+  --s-6: 6rem;     /* 96 */
+  --s-7: 9rem;     /* 144 */
+  --section-y: clamp(4rem, 2rem + 6.5vw, 9rem);
+  --gutter: clamp(1rem, 0.6rem + 1vw, 1.5rem);
+  --space: clamp(1.5rem, -0.4rem + 7.4vw, 5rem); /* page side padding 24 → 80 */
+  --container: 1280px;
+  --header-h: 72px;
+  --tap: 44px;
+  --btn-h: 52px;
+
+  /* shape */
+  --radius: 4px;
+  --line: 1px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 220ms;
+  --dur-mid: 300ms;
+  --dur-scale: 600ms;
+}

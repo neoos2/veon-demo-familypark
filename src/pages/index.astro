@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Apartments from "../components/Apartments.astro";
+import Residence from "../components/Residence.astro";
+import Progress from "../components/Progress.astro";
+import Location from "../components/Location.astro";
+import Developer from "../components/Developer.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import Lightbox from "../components/Lightbox.astro";
+const title = "Квартири й будинки в Бучі від забудовника — Family Park";
+const description = "Family Park у Бучі: квартири з терасами від 37 030 $, таунхауси, квадрохауси й дуплекси від 135 000 $. Закрита територія, укриття, резервне живлення.";
+// Concept block ids (veon-concept `sections`) wrap the sections; the sections carry the Ukrainian anchors from ux/demo-home.md.
+---
+<Base lang="uk" title={title} description={description}>
+  <Header slot="header" />
+  <Hero />
+  <div id="apartments" class="block">
+    <Apartments />
+  </div>
+  <div id="residence" class="block">
+    <Residence />
+  </div>
+  <div id="progress" class="block">
+    <Progress />
+  </div>
+  <div id="location" class="block">
+    <Location />
+  </div>
+  <div id="developer" class="block">
+    <Developer />
+  </div>
+  <div id="contacts" class="block">
+    <Contacts />
+  </div>
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+  <Lightbox slot="footer" />
+</Base>

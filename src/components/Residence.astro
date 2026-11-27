@@ -1,0 +1,126 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import { HOUSES, PHONE_HREF, FUTURE } from "../data/site";
+const min = 97, max = 166;
+const p = (m: number) => (((m - min) / (max - min)) * 100).toFixed(2);
+// one rule per row: hovering or focusing row i shows preview i and lights marker i
+const css = HOUSES.map((_, i) =>
+  `.res:has(.hrow[data-i="${i}"]:is(:hover,:focus-within)) .res__prev [data-i="${i}"]{opacity:1}` +
+  `.res:has(.hrow[data-i="${i}"]:is(:hover,:focus-within)) .mini [data-i="${i}"]{background:var(--color-accent);transform:scale(1.4)}`
+).join("");
+---
+<section id="budynky" class="res section" aria-labelledby="res-title" data-rec="R-U004">
+  <div class="container">
+    <header class="res__head" data-reveal>
+      <div class="section__head">
+        <h2 id="res-title">Будинки від&nbsp;97 до&nbsp;166&nbsp;м²</h2>
+        <p>Family Park Residence: сучасна архітектура, панорамні вікна, продумані планування та&nbsp;приватний двір. Усі шість будинків одним списком, за&nbsp;площею.</p>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <span class="mini__line"></span>
+        {[100, 125, 150].map((t) => <span class="mini__tick" style={`--p:${p(t)}%`}></span>)}
+        {HOUSES.map((h, i) => <span class={`mini__dot${h.m2 === 120 ? " mini__dot--low" : ""}`} data-i={i} style={`--p:${p(h.m2)}%`}><span data-v={String(h.m2)}></span></span>)}
+        <span class="mini__unit">м²</span>
+      </div>
+    </header>
+
+    <p class="bridge" data-reveal>
+      <span class="bridge__k">97–107 м²</span>
+      <span>3-кімнатна квартира <strong class="price">від 87&nbsp;562&nbsp;$</strong> або квадрохаус 97&nbsp;м² <strong class="price">135&nbsp;000&nbsp;$</strong>: на&nbsp;межі вибору можна порівняти обидва.</span>
+    </p>
+
+    <div class="res__grid">
+      <ol class="res__list" role="list">
+        {HOUSES.map((h, i) => (
+          <li class="hrow" data-i={i} data-reveal style={`--reveal-delay:${i * 40}ms`}>
+            <p class="hrow__m2 num">{h.m2}<span>&nbsp;м²</span></p>
+            <div class="hrow__what">
+              <h3>{h.type} {h.m2}&nbsp;м²</h3>
+              <p class="hrow__price"><span class="price hrow__usd">{h.exact ? "" : "від "}{h.usd} $</span> <span class="price hrow__uah">{h.exact ? "" : "від "}{h.uah} грн</span></p>
+            </div>
+            <Pic class="hrow__img" name={h.img} widths={[400, 800, 1200]} w={h.w} h={h.h} alt={h.alt} sizes="(min-width: 900px) 1px, 40vw" />
+            <div class="hrow__act" data-rec="R-U003">
+              <a class="tlink" href={PHONE_HREF}>Запитати про цей будинок</a>
+              <FutureLink note={FUTURE}>Деталі</FutureLink>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="res__prev" aria-hidden="true">
+        {HOUSES.map((h, i) => (
+          <Pic class="res__pimg" idx={i} name={h.img} widths={[400, 800, 1200]} w={h.w} h={h.h} alt="" sizes="40vw" />
+        ))}
+      </div>
+    </div>
+
+    <div class="res__call" data-rec="R-U003">
+      <a class="btn btn--fill" href={PHONE_HREF}>Зателефонувати у&nbsp;відділ продажу</a>
+    </div>
+
+    <dl class="rfacts" data-reveal>
+      <div><dt>Територія</dt><dd>закрита, відеонагляд 24/7</dd></div>
+      <div><dt>Доступ</dt><dd>контроль доступу</dd></div>
+      <div><dt>Опалення</dt><dd>індивідуальне газове</dd></div>
+      <div><dt>Каналізація</dt><dd>центральна</dd></div>
+    </dl>
+  </div>
+  <Fragment set:html={`<style>${css}</style>`} />
+</section>
+
+<style>
+  .res__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-4); }
+  .res__head .section__head { margin-bottom: 0; }
+  .mini { position: relative; height: 56px; max-width: 28rem; margin-inline: var(--s-2) 2.5rem; }
+  .mini__line { position: absolute; left: 0; right: 0; top: 24px; height: 2px; background: var(--color-border); }
+  .mini__tick { position: absolute; top: 20px; left: var(--p); width: 1px; height: 10px; background: var(--color-border); }
+  .mini__dot { position: absolute; top: 21px; left: var(--p); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--color-text); transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .mini__dot span::after { content: attr(data-v); }
+  .mini__dot span { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: var(--fs-0); line-height: 1; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .mini__dot--low span { bottom: auto; top: 14px; }
+  .mini__unit { position: absolute; top: 18px; right: -2.25rem; font-size: var(--fs-0); color: var(--color-muted); }
+
+  .bridge { display: grid; gap: var(--s-1); padding: var(--s-3); margin-bottom: var(--s-4); background: var(--color-surface); border-radius: var(--radius); }
+  .bridge__k { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-3); letter-spacing: var(--track-display); font-variant-numeric: normal; font-feature-settings: "lnum" 0, "tnum" 0; }
+
+  .res__list { list-style: none; margin: 0; padding: 0; border-top: var(--line) solid var(--color-border); }
+  .hrow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-areas: "img m2" "img what" "act act"; gap: var(--s-2) var(--s-3); padding: var(--s-3) 0; border-bottom: var(--line) solid var(--color-rule); transition: background-color var(--dur-fast) var(--ease-out); }
+  .hrow__m2 { grid-area: m2; align-self: end; font-size: var(--fs-5); line-height: 1; }
+  .hrow__m2 span { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-1); letter-spacing: 0; color: var(--color-muted); }
+  .hrow__what { grid-area: what; display: grid; gap: 2px; align-content: center; }
+  .hrow__what h3 { font-weight: 400; color: var(--color-muted); font-size: var(--fs-1); }
+  .hrow__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); }
+  .hrow__usd { font-size: var(--fs-3); }
+  .hrow__uah { color: var(--color-muted); }
+  .hrow :global(.hrow__img) { grid-area: img; display: block; }
+  .hrow :global(.hrow__img img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  .hrow__act { grid-area: act; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
+  .res__prev { display: none; }
+
+  .res__call { margin-top: var(--s-4); }
+  .rfacts { display: grid; gap: var(--s-2); margin: var(--s-5) 0 0; }
+  .rfacts div { display: grid; gap: 2px; padding-top: var(--s-2); border-top: var(--line) solid var(--color-rule); }
+  .rfacts dt { font-size: var(--fs-0); color: var(--color-muted); }
+  .rfacts dd { margin: 0; font-weight: 600; }
+
+  @media (min-width: 600px) {
+    .bridge { grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-3); }
+    .hrow { grid-template-columns: 7rem 1fr minmax(0, 14rem); grid-template-areas: "m2 what img" "m2 act img"; }
+    .hrow__m2 { align-self: start; }
+    .rfacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    .res__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+    .mini { justify-self: end; width: 100%; }
+    .res__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5); align-items: start; }
+    .hrow { grid-template-columns: 9rem 1fr; grid-template-areas: "m2 what" "m2 act"; padding-inline: var(--s-2); }
+    .hrow:hover, .hrow:focus-within { background: var(--color-surface); }
+    .hrow :global(.hrow__img) { display: none; }
+    .hrow__m2 { font-size: clamp(2.5rem, 1rem + 2.6vw, 3.5rem); }
+    .res__prev { display: grid; position: sticky; top: calc(var(--header-h) + var(--s-4)); }
+    .res__prev :global(.res__pimg) { grid-area: 1 / 1; display: block; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+    .res__prev :global(.res__pimg:first-child) { opacity: 1; }
+    .res__prev :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+    .rfacts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>
